@@ -414,6 +414,9 @@
     <div id="itensCarrinho">
         <p>O teu carrinho ainda está vazio.</p>
     </div>
+    <button class="finalizar-encomenda" onclick="abrirFormularioEncomenda()">
+    Finalizar encomenda 🤎
+    </button>
 
 </section>        
 <!-- SOBRE NÓS -->
@@ -649,6 +652,21 @@ mostrarCarrinho();
 function removerDoCarrinho(indice) {
     carrinho.splice(indice, 1);
     mostrarCarrinho();
+    }
+    function abrirFormularioEncomenda() {
+    if (carrinho.length === 0) {
+        alert("O teu carrinho ainda está vazio. Escolhe primeiro uma peça! 🤎");
+        return;
+    }
+
+    const formulario = document.getElementById("formularioEncomenda");
+
+    formulario.style.display = "block";
+
+    formulario.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
     }
 function fecharCores() {
     document.getElementById("modalCores").style.display = "none";
