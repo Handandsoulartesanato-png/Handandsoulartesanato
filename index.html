@@ -821,6 +821,21 @@ function removerDoCarrinho(indice) {
     }
 
     const formulario = document.getElementById("formularioEncomenda");
+    const resumo = document.getElementById("resumoEncomenda");
+
+    resumo.innerHTML = `
+        <h3>O teu pedido 🤎</h3>
+        ${carrinho.map((peca, indice) => `
+            <div class="resumo-item">
+                <img src="${peca.imagem}" alt="${peca.nome}">
+                <div>
+                    <p><strong>Peça ${indice + 1}</strong></p>
+                    <p>${peca.nome}</p>
+                    <p>Cores: ${peca.cores.join(" e ")}</p>
+                </div>
+            </div>
+        `).join("")}
+    `;
 
     formulario.style.display = "block";
 
