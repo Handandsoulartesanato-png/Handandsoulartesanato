@@ -541,7 +541,31 @@
 <!-- JAVASCRIPT -->
 
 <script>
+function abrirCores(imagem) {
+    document.getElementById("modalCores").style.display = "flex";
 
+    document.getElementById("corEscolhida").textContent =
+        "Ainda não escolheste uma cor.";
+
+    document.querySelectorAll(".opcao-cor").forEach(botao => {
+        botao.classList.remove("selecionada");
+    });
+}
+
+function selecionarCor(botao, cor) {
+    document.querySelectorAll(".opcao-cor").forEach(opcao => {
+        opcao.classList.remove("selecionada");
+    });
+
+    botao.classList.add("selecionada");
+
+    document.getElementById("corEscolhida").textContent =
+        "Escolheste a cor " + cor + " ❤️";
+}
+
+function fecharCores() {
+    document.getElementById("modalCores").style.display = "none";
+}
     function enviarIdeia() {
 
         const campo =
