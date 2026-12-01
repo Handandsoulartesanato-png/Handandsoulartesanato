@@ -440,6 +440,7 @@
         <input type="hidden" name="_subject" value="Nova encomenda — Hand & Soul Artesanato">
 
         <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="detalhes_encomenda" id="detalhesEncomenda">
 
         <label for="nomeCliente">Nome</label>
         <input type="text" id="nomeCliente" name="nome" required>
@@ -744,7 +745,19 @@ function fecharCores() {
             "&body=" + mensagem;
 
     }
+document.getElementById("formEncomenda").addEventListener("submit", function(event) {
 
+    const detalhes = carrinho.map((peca, indice) => {
+        return `
+Peça ${indice + 1}: ${peca.nome}
+Cores escolhidas: ${peca.cores.join(" e ")}
+Imagem: ${peca.imagem}
+        `;
+    }).join("\n\n");
+
+    document.getElementById("detalhesEncomenda").value = detalhes;
+
+});
 </script>
 
 </body>
