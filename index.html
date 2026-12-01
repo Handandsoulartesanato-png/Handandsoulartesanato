@@ -553,6 +553,7 @@ function abrirCores(imagem) {
 
     imagemAmpliada.src = imagem.src;
     imagemAmpliada.alt = imagem.alt;
+    imagemSelecionada = imagem;
 
     coresSelecionadas = [];
 
@@ -584,7 +585,25 @@ function selecionarCor(botao, cor) {
             ? "Cores escolhidas: " + coresSelecionadas.join(" e ")
             : "Ainda não escolheste uma cor.";
 }
+function adicionarAoCarrinho() {
+    if (coresSelecionadas.length === 0) {
+        document.getElementById("corEscolhida").textContent =
+            "Escolhe pelo menos uma cor antes de continuar. ❤️";
+        return;
+    }
 
+    const novaPeca = {
+        imagem: imagemSelecionada.src,
+        nome: imagemSelecionada.alt,
+        cores: [...coresSelecionadas]
+    };
+
+    carrinho.push(novaPeca);
+
+    alert("Peça adicionada ao carrinho! 🤎");
+
+    fecharCores();
+}
 function fecharCores() {
     document.getElementById("modalCores").style.display = "none";
 }
