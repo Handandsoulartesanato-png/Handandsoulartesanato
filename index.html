@@ -541,14 +541,16 @@
 <!-- JAVASCRIPT -->
 
 <script>
+    let coresSelecionadas = [];
 function abrirCores(imagem) {
     const imagemAmpliada = document.getElementById("imagemAmpliada");
 
     imagemAmpliada.src = imagem.src;
     imagemAmpliada.alt = imagem.alt;
 
-    document.getElementById("modalCores").style.display = "flex";
+    coresSelecionadas = [];
 
+    document.getElementById("modalCores").style.display = "flex";
     document.getElementById("corEscolhida").textContent =
         "Ainda não escolheste uma cor.";
 
@@ -557,14 +559,24 @@ function abrirCores(imagem) {
     });
 }
 function selecionarCor(botao, cor) {
-    document.querySelectorAll(".opcao-cor").forEach(opcao => {
-        opcao.classList.remove("selecionada");
-    });
+    if (coresSelecionadas.includes(cor)) {
+        coresSelecionadas = coresSelecionadas.filter(c => c !== cor);
+        botao.classList.remove("selecionada");
+    } else {
+        if (coresSelecionadas.length >= 2) {
+            document.getElementById("corEscolhida").textContent =
+                "Só podes escolher até duas cores. ❤️";
+            return;
+        }
 
-    botao.classList.add("selecionada");
+        coresSelecionadas.push(cor);
+        botao.classList.add("selecionada");
+    }
 
     document.getElementById("corEscolhida").textContent =
-        "Escolheste a cor " + cor + " ❤️";
+        coresSelecionadas.length > 0
+            ? "Cores escolhidas: " + coresSelecionadas.join(" e ")
+            : "Ainda não escolheste uma cor.";
 }
 
 function fecharCores() {
