@@ -401,7 +401,21 @@
 
     </div>
 </div>
-        
+<!-- CARRINHO DE COMPRAS -->
+
+<section class="carrinho" id="carrinho">
+
+    <h2 class="titulo-seccao">O teu carrinho 🛍️</h2>
+
+    <p class="section-intro">
+        As tuas peças escolhidas, reunidas num só lugar.
+    </p>
+
+    <div id="itensCarrinho">
+        <p>O teu carrinho ainda está vazio.</p>
+    </div>
+
+</section>        
 <!-- SOBRE NÓS -->
 
 <section class="sobre" id="sobre">
@@ -599,11 +613,43 @@ function adicionarAoCarrinho() {
     };
 
     carrinho.push(novaPeca);
-
+mostrarCarrinho();
     alert("Peça adicionada ao carrinho! 🤎");
 
     fecharCores();
 }
+    function mostrarCarrinho() {
+    const areaCarrinho = document.getElementById("itensCarrinho");
+
+    if (carrinho.length === 0) {
+        areaCarrinho.innerHTML = "<p>O teu carrinho ainda está vazio.</p>";
+        return;
+    }
+
+    areaCarrinho.innerHTML = "";
+
+    carrinho.forEach((peca, indice) => {
+        areaCarrinho.innerHTML += `
+            <div class="item-carrinho">
+                <img src="${peca.imagem}" alt="${peca.nome}">
+
+                <div>
+                    <h3>${peca.nome}</h3>
+                    <p>Cores: ${peca.cores.join(" e ")}</p>
+
+                    <button onclick="removerDoCarrinho(${indice})">
+                        Remover
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function removerDoCarrinho(indice) {
+    carrinho.splice(indice, 1);
+    mostrarCarrinho();
+    }
 function fecharCores() {
     document.getElementById("modalCores").style.display = "none";
 }
