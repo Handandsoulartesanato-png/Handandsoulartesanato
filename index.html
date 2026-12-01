@@ -201,60 +201,71 @@
         gap: 12px;
     }
 }
-/* ESCOLHA DE CORES */
+/* JANELA DE ESCOLHA DE CORES */
 
-.escolha-cores {
-    margin: 30px auto;
-    max-width: 600px;
+.modal-cores {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 48, 40, 0.75);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-conteudo {
+    background: var(--fundo-claro);
+    padding: 35px 25px;
+    max-width: 430px;
+    width: 100%;
     text-align: center;
 }
 
-.escolha-cores h3 {
-    margin-bottom: 20px;
-    color: var(--castanho);
+.modal-conteudo h2 {
+    font-weight: normal;
+    margin-bottom: 12px;
 }
 
-.lista-cores {
+.opcoes-cores {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 18px;
+    margin: 25px 0;
 }
 
-.lista-cores label {
-    display: flex;
-    align-items: center;
-    gap: 7px;
+.opcao-cor {
+    border: 2px solid transparent;
+    background: none;
     cursor: pointer;
-    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: Georgia, serif;
 }
 
-.lista-cores input {
-    position: absolute;
-    opacity: 0;
-}
-
-.cor {
-    width: 25px;
-    height: 25px;
+.opcao-cor .amostra {
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    border: 2px solid #ddd;
-    display: inline-block;
+    border: 1px solid #ccc;
 }
 
-.lista-cores input:checked + .cor {
-    outline: 2px solid var(--castanho);
-    outline-offset: 3px;
+.opcao-cor.selecionada {
+    border-bottom: 2px solid var(--castanho);
 }
 
-.verde { background: #47734c; }
-.vermelho { background: #b83232; }
-.branco { background: #ffffff; }
-.preto { background: #171717; }
-.roxo { background: #75418c; }
-.castanho { background: #805438; }
-.azul { background: #173d70; }
-.rosa { background: #e88eae; }
+.fechar-modal {
+    margin-top: 15px;
+    background: none;
+    border: none;
+    color: var(--castanho-suave);
+    cursor: pointer;
+    font-family: Georgia, serif;
+    text-decoration: underline;
+        }
 </style>
 </head>
 
@@ -326,7 +337,68 @@
 
 </section>
 
+<!-- JANELA DE ESCOLHA DE CORES -->
 
+<div class="modal-cores" id="modalCores">
+
+    <div class="modal-conteudo">
+
+        <h2>Personaliza a tua peça ✨</h2>
+
+        <p>Escolhe a cor que mais gostas.</p>
+
+        <div class="opcoes-cores">
+
+            <button class="opcao-cor" onclick="selecionarCor(this, 'Verde')">
+                <span class="amostra" style="background:#47734c"></span>
+                Verde
+            </button>
+
+            <button class="opcao-cor" onclick="selecionarCor(this, 'Vermelho')">
+                <span class="amostra" style="background:#b83232"></span>
+                Vermelho
+            </button>
+
+            <button class="opcao-cor" onclick="selecionarCor(this, 'Branco')">
+                <span class="amostra" style="background:#ffffff"></span>
+                Branco
+            </button>
+
+            <button class="opcao-cor" onclick="selecionarCor(this, 'Preto')">
+                <span class="amostra" style="background:#171717"></span>
+                Preto
+            </button>
+
+            <button class="opcao-cor" onclick="selecionarCor(this, 'Roxo')">
+                <span class="amostra" style="background:#75418c"></span>
+                Roxo
+            </button>
+
+            <button class="opcao-cor" onclick="selecionarCor(this, 'Castanho')">
+                <span class="amostra" style="background:#805438"></span>
+                Castanho
+            </button>
+
+            <button class="opcao-cor" onclick="selecionarCor(this, 'Azul escuro')">
+                <span class="amostra" style="background:#173d70"></span>
+                Azul-escuro
+            </button>
+
+            <button class="opcao-cor" onclick="selecionarCor(this, 'Rosa')">
+                <span class="amostra" style="background:#e88eae"></span>
+                Rosa
+            </button>
+
+        </div>
+
+        <p id="corEscolhida">Ainda não escolheste uma cor.</p>
+
+        <button class="fechar-modal" onclick="fecharCores()">
+            Fechar
+        </button>
+
+    </div>
+        </div>
 <!-- SOBRE NÓS -->
 
 <section class="sobre" id="sobre">
