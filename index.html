@@ -310,6 +310,80 @@
 .formulario-encomenda button:hover {
     background: var(--castanho-suave);
         }
+        /* CARRINHO DE COMPRAS */
+
+.carrinho {
+    background: var(--fundo);
+}
+
+.item-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    max-width: 700px;
+    margin: 0 auto 18px;
+    padding: 18px;
+    background: var(--fundo-claro);
+    border: 1px solid var(--bege);
+}
+
+.item-carrinho img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.item-carrinho h3 {
+    font-weight: normal;
+    margin-bottom: 6px;
+}
+
+.item-carrinho p {
+    color: var(--castanho-suave);
+    font-size: 14px;
+}
+
+.item-carrinho button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid var(--bege);
+    color: var(--castanho-suave);
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.item-carrinho button:hover {
+    background: var(--bege);
+}
+
+.finalizar-encomenda {
+    display: block;
+    margin: 30px auto 0;
+    padding: 14px 28px;
+    background: var(--castanho);
+    color: var(--branco);
+    border: 1px solid var(--castanho);
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.finalizar-encomenda:hover {
+    background: var(--castanho-suave);
+}
+
+@media (max-width: 480px) {
+    .item-carrinho {
+        gap: 14px;
+        padding: 12px;
+    }
+
+    .item-carrinho img {
+        width: 95px;
+        height: 95px;
+    }
+}
     </style>
 </head>
 
