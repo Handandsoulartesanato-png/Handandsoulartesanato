@@ -542,6 +542,11 @@
 
 <script>
 function abrirCores(imagem) {
+    const imagemAmpliada = document.getElementById("imagemAmpliada");
+
+    imagemAmpliada.src = imagem.src;
+    imagemAmpliada.alt = imagem.alt;
+
     document.getElementById("modalCores").style.display = "flex";
 
     document.getElementById("corEscolhida").textContent =
@@ -551,7 +556,6 @@ function abrirCores(imagem) {
         botao.classList.remove("selecionada");
     });
 }
-
 function selecionarCor(botao, cor) {
     document.querySelectorAll(".opcao-cor").forEach(opcao => {
         opcao.classList.remove("selecionada");
