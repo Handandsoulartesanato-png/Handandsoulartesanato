@@ -785,14 +785,6 @@ let indiceImagemAtual = 0;
 function abrirCores(imagem, imagensExtra = []) {
     imagemSelecionada = imagem;
 
-    imagensProduto = [
-        imagem.src,
-        ...imagensExtra.map(nome => new URL(nome, document.baseURI).href)
-    ];
-
-    indiceImagemAtual = 0;
-    atualizarImagemProduto();
-
     const catalogosCores = {
         "IMG_5991.jpeg": "IMG_8155.jpeg",
         "B89254F1-B67F-41D1-B3DF-4BC2AB180C79.jpeg": "IMG_8156.jpeg",
@@ -803,11 +795,20 @@ function abrirCores(imagem, imagensExtra = []) {
 
     const nomeImagem = imagem.src.split("/").pop();
     const imagemCores = catalogosCores[nomeImagem];
-    const catalogo = document.getElementById("catalogoCores");
 
-    catalogo.innerHTML = imagemCores
-        ? `<img src="${imagemCores}" alt="Cores disponíveis para esta peça">`
-        : "";
+    imagensProduto = [
+        imagem.src,
+        ...imagensExtra.map(nome => new URL(nome, document.baseURI).href)
+    ];
+
+    if (imagemCores) {
+        imagensProduto.push(
+            new URL(imagemCores, document.baseURI).href
+        );
+    }
+
+    indiceImagemAtual = 0;
+    atualizarImagemProduto();
 
     coresSelecionadas = [];
 
@@ -815,10 +816,12 @@ function abrirCores(imagem, imagensExtra = []) {
     document.getElementById("corEscolhida").textContent =
         "Ainda não escolheste uma cor.";
 
+    document.getElementById("catalogoCores").innerHTML = "";
+
     document.querySelectorAll(".opcao-cor").forEach(botao => {
         botao.classList.remove("selecionada");
     });
-}
+    }
 
 function atualizarImagemProduto() {
     const imagem = document.getElementById("imagemAmpliada");
