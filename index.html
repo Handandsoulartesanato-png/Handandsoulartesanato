@@ -1009,10 +1009,10 @@ function fecharCores() {
             "&body=" + mensagem;
 
     }
-document.getElementById("formEncomenda").addEventListener("submit", async function(event) {
+async function enviarEncomenda(event) {
     event.preventDefault();
 
-    const formulario = this;
+    const formulario = document.getElementById("formEncomenda");
     const botao = formulario.querySelector('button[type="submit"]');
 
     const nome = document.getElementById("nomeCliente").value;
@@ -1028,7 +1028,7 @@ Imagem: ${peca.imagem}`;
 
     document.getElementById("detalhesEncomenda").value = detalhes;
 
-    let mensagem = `Olá! 🤎 Gostaria de confirmar a minha encomenda na Hand & Soul Artesanato.
+    const mensagem = `Olá! 🤎 Gostaria de confirmar a minha encomenda na Hand & Soul Artesanato.
 
 NOME: ${nome}
 EMAIL: ${email}
@@ -1063,19 +1063,19 @@ Gostaria de confirmar a disponibilidade e saber os portes de envio e as opções
         const resultado = await resposta.json();
 
         if (!resposta.ok || resultado.success !== "true" && resultado.success !== true) {
-            throw new Error("Não foi possível enviar a encomenda.");
+            throw new Error("Falha no envio");
         }
 
-        alert("Encomenda enviada com sucesso! 🤎 Vamos abrir o WhatsApp para confirmares o pedido.");
+        alert("Encomenda enviada com sucesso! 🤎 Vamos abrir o WhatsApp.");
 
-        window.location.href = linkWhatsApp;
+        window.location.assign(linkWhatsApp);
 
     } catch (erro) {
         alert("Não foi possível enviar a encomenda. Tenta novamente, por favor.");
         botao.disabled = false;
         botao.textContent = "Enviar encomenda 🤎";
     }
-});
+}
 </script>
 
 </body>
