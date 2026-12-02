@@ -51,11 +51,36 @@
         /* CABEÇALHO */
 
         header {
-            background: var(--fundo-claro);
-            padding: 22px 6%;
-            text-align: center;
-            border-bottom: 1px solid var(--bege);
-        }
+    background: var(--fundo-claro);
+    padding: 22px 6%;
+    text-align: center;
+    border-bottom: 1px solid var(--bege);
+    position: relative;
+}
+
+.atalho-carrinho {
+    position: absolute;
+    top: 25px;
+    right: 6%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 23px;
+    color: var(--castanho);
+}
+
+.atalho-carrinho span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--castanho);
+    color: var(--branco);
+    font-family: Georgia, serif;
+    font-size: 11px;
+}
 
         .logo {
             font-size: clamp(30px, 5vw, 46px);
