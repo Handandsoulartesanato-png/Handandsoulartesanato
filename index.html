@@ -636,10 +636,10 @@
         Preenche os teus dados para podermos entrar em contacto contigo.
     </p>
 <div id="resumoEncomenda" class="resumo-encomenda"></div>
-    <form id="formEncomenda"
-          action="https://formsubmit.co/handandsoulartesanato@gmail.com"
-          method="POST">
-
+<form id="formEncomenda"
+      action="https://formsubmit.co/handandsoulartesanato@gmail.com"
+      method="POST"
+      onsubmit="enviarEncomenda(event); return false;">
         <input type="hidden" name="_subject" value="Nova encomenda — Hand & Soul Artesanato">
 
         <input type="hidden" name="_captcha" value="false">
