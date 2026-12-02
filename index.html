@@ -765,14 +765,23 @@
 
 <script>
     let coresSelecionadas = [];
-    let carrinho = [];
+let carrinho = [];
 let imagemSelecionada = null;
-function abrirCores(imagem) {
-    const imagemAmpliada = document.getElementById("imagemAmpliada");
 
-    imagemAmpliada.src = imagem.src;
-    imagemAmpliada.alt = imagem.alt;
+let imagensProduto = [];
+let indiceImagemAtual = 0;
+
+function abrirCores(imagem, imagensExtra = []) {
     imagemSelecionada = imagem;
+
+    imagensProduto = [
+        imagem.src,
+        ...imagensExtra.map(nome => new URL(nome, document.baseURI).href)
+    ];
+
+    indiceImagemAtual = 0;
+
+    atualizarImagemProduto();
 
     coresSelecionadas = [];
 
@@ -784,6 +793,26 @@ function abrirCores(imagem) {
         botao.classList.remove("selecionada");
     });
 }
+
+function atualizarImagemProduto() {
+    const imagem = document.getElementById("imagemAmpliada");
+
+    imagem.src = imagensProduto[indiceImagemAtual];
+    imagem.alt = imagemSelecionada.alt;
+
+    document.getElementById("contadorImagens").textContent =
+        `${indiceImagemAtual + 1} / ${imagensProduto.length}`;
+}
+
+function mudarImagem(direcao) {
+    if (imagensProduto.length <= 1) return;
+
+    indiceImagemAtual =
+        (indiceImagemAtual + direcao + imagensProduto.length) %
+        imagensProduto.length;
+
+    atualizarImagemProduto();
+    }
 function selecionarCor(botao, cor) {
     if (coresSelecionadas.includes(cor)) {
         coresSelecionadas = coresSelecionadas.filter(c => c !== cor);
