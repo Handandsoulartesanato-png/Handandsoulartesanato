@@ -1009,18 +1009,72 @@ function fecharCores() {
             "&body=" + mensagem;
 
     }
-document.getElementById("formEncomenda").addEventListener("submit", function(event) {
+document.getElementById("formEncomenda").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const formulario = this;
+    const botao = formulario.querySelector('button[type="submit"]');
+
+    const nome = document.getElementById("nomeCliente").value;
+    const email = document.getElementById("emailCliente").value;
+    const telefone = document.getElementById("telefoneCliente").value;
+    const observacoes = document.getElementById("observacoesCliente").value;
 
     const detalhes = carrinho.map((peca, indice) => {
-        return `
-Peça ${indice + 1}: ${peca.nome}
+        return `Peça ${indice + 1}: ${peca.nome}
 Cores escolhidas: ${peca.cores.join(" e ")}
-Imagem: ${peca.imagem}
-        `;
+Imagem: ${peca.imagem}`;
     }).join("\n\n");
 
     document.getElementById("detalhesEncomenda").value = detalhes;
 
+    let mensagem = `Olá! 🤎 Gostaria de confirmar a minha encomenda na Hand & Soul Artesanato.
+
+NOME: ${nome}
+EMAIL: ${email}
+TELEFONE: ${telefone}
+
+ENCOMENDA:
+${detalhes}
+
+OBSERVAÇÕES:
+${observacoes || "Sem observações"}
+
+Gostaria de confirmar a disponibilidade e saber os portes de envio e as opções de pagamento. Obrigada!`;
+
+    const linkWhatsApp =
+        "https://wa.me/351963699460?text=" + encodeURIComponent(mensagem);
+
+    botao.disabled = true;
+    botao.textContent = "A enviar encomenda...";
+
+    try {
+        const resposta = await fetch(
+            "https://formsubmit.co/ajax/handandsoulartesanato@gmail.com",
+            {
+                method: "POST",
+                body: new FormData(formulario),
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok || resultado.success !== "true" && resultado.success !== true) {
+            throw new Error("Não foi possível enviar a encomenda.");
+        }
+
+        alert("Encomenda enviada com sucesso! 🤎 Vamos abrir o WhatsApp para confirmares o pedido.");
+
+        window.location.href = linkWhatsApp;
+
+    } catch (erro) {
+        alert("Não foi possível enviar a encomenda. Tenta novamente, por favor.");
+        botao.disabled = false;
+        botao.textContent = "Enviar encomenda 🤎";
+    }
 });
 </script>
 
