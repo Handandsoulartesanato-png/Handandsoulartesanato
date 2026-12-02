@@ -458,7 +458,19 @@
 
         <h2>Personaliza a tua peça ✨</h2>
 
-        <img id="imagemAmpliada" src="" alt="Peça artesanal selecionada">
+        <div class="galeria-produto">
+    <button type="button" class="seta-produto" onclick="mudarImagem(-1)">
+        &#10094;
+    </button>
+
+    <img id="imagemAmpliada" src="" alt="Peça artesanal selecionada">
+
+    <button type="button" class="seta-produto" onclick="mudarImagem(1)">
+        &#10095;
+    </button>
+</div>
+
+<p id="contadorImagens"></p>
 
         <p>Escolhe até duas cores para a tua peça.</p>
 
