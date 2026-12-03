@@ -1074,7 +1074,7 @@ Gostaria de confirmar a disponibilidade e saber os portes de envio e as opções
         window.location.assign(linkWhatsApp);
 
     } catch (erro) {
-        alert("Não foi possível enviar a encomenda. Tenta novamente, por favor.");
+        alert("Erro no envio: " + erro.message);
         botao.disabled = false;
         botao.textContent = "Enviar encomenda 🤎";
     }
