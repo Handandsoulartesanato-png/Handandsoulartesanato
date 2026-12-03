@@ -1066,7 +1066,7 @@ Gostaria de confirmar a disponibilidade e saber os portes de envio e as opções
         const resultado = await resposta.json();
 
         if (!resposta.ok || resultado.success !== "true" && resultado.success !== true) {
-            throw new Error("Falha no envio");
+    throw new Error(JSON.stringify(resultado));
         }
 
         alert("Encomenda enviada com sucesso! 🤎 Vamos abrir o WhatsApp.");
