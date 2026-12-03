@@ -1052,16 +1052,19 @@ Gostaria de confirmar a disponibilidade e saber os portes de envio e as opções
     botao.textContent = "A enviar encomenda...";
 
     try {
-        const resposta = await fetch(
-            "https://formsubmit.co/ajax/handandsoulartesanato@gmail.com",
-            {
-                method: "POST",
-                body: new FormData(formulario),
-                headers: {
-                    "Accept": "application/json"
-                }
-            }
-        );
+        const dadosFormulario = Object.fromEntries(new FormData(formulario).entries());
+
+const resposta = await fetch(
+    "https://formsubmit.co/ajax/handandsoulartesanato@gmail.com",
+    {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        body: JSON.stringify(dadosFormulario)
+    }
+);
 
         const resultado = await resposta.json();
 
